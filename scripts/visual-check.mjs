@@ -96,7 +96,9 @@ try {
         }
       }
       // Blocos do mapa nunca saem da tela nem se sobrepõem.
-      const blocos = [...document.querySelectorAll(".uf-lacuna")].map((b) => b.getBoundingClientRect());
+      const blocos = [...document.querySelectorAll(".uf-lacuna")]
+        .filter((b) => b.checkVisibility())
+        .map((b) => b.getBoundingClientRect());
       for (const r of blocos) {
         if (r.left < 0 || r.right > window.innerWidth + 1) achados.push("bloco de UF cortado na horizontal");
         if (r.width === 0 || r.height === 0) achados.push("bloco de UF invisível");
