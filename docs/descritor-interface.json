@@ -1,0 +1,13 @@
+{
+  "projeto": "calor-que-encolhe-vivo",
+  "arquetipo": "termometro de parede sobre areia quente: titulo serifado a esquerda, tubo com mercurio a direita, abas de visao e KPIs clicaveis",
+  "objeto_assinatura": "termometro vertical cujo mercurio desce com o filtro de aviso",
+  "paleta": {
+    "areia": "#f6e8d8",
+    "brasa": "#7a1f12",
+    "sol": "#e8871e",
+    "mata": "#2e5d3a"
+  },
+  "tipografia": "serifada de sistema nos titulos e KPIs, texto de sistema no corpo, monoespacada nos rotulos",
+  "anti_referencia": "nada de mapa pintado com numero presumido, grafico solto ou card unico; lacuna territorial declarada"
+}

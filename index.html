@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calor que Encolhe Vivo: o alerta vermelho entre dois avisos</title>
+<meta name="description" content="Dashboard do encolhimento do alerta vermelho de calor entre 23 e 27/12/2026: municípios, pessoas, variação, território, distribuição, tabela e metodologia, com fonte e lacuna declaradas.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#7a1f12">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Calor que Encolhe Vivo">
+<meta property="og:description" content="De 2.257 para 1.940 municípios e de 106,4 para 98,2 milhões de pessoas entre os avisos de 23 e 27/12/2026.">
+<meta property="og:url" content="https://manoelvictord.github.io/calor-que-encolhe-vivo/">
+</head>
+<body>
+<a class="pular skip-link" href="#painel">Pular para o painel</a>
+<header class="faixa">
+  <p class="faixa-marca">Termômetro do alerta vermelho</p>
+  <p class="faixa-nota">Dois avisos publicados, nenhuma série inventada.</p>
+</header>
+<div class="topo">
+  <div>
+    <h1>calor que<br>encolhe vivo</h1>
+    <p class="subtitulo">Entre os avisos de 23 e 27/12/2026, o alerta vermelho de calor encolheu de 2.257 para 1.940 municípios e de 106,4 para 98,2 milhões de pessoas, e sete estados saíram. Este painel mostra a evolução com variação, participação, ranking e lacuna declarada, sem inventar estado, município ou dia que a fonte não publicou.</p>
+    <p class="fonte">Fonte: INMET, avisos de onda de calor, aviso de 27/12/2026. Recorte verificado em 31/12/2026, válido até 31/01/2027.</p>
+  </div>
+  <div class="termometro" aria-hidden="true">
+    <div class="termometro-tubo"><div class="termometro-mercurio" id="mercurio"></div></div>
+    <p class="termometro-numero"><span id="termometro-valor">1.940</span> municípios</p>
+    <p class="termometro-nota">O mercúrio desce conforme o filtro de aviso. Encolher não é acabar: 98,2 milhões de pessoas seguem sob o alerta.</p>
+  </div>
+</div>
+
+<main id="painel">
+  <section class="filtros" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Filtros que cruzam o painel</h2>
+    <div class="grade-filtros">
+      <div>
+        <label for="filtro-metrica">Métrica</label>
+        <select id="filtro-metrica">
+          <option value="todas">Todas as métricas</option>
+          <option value="municipios">Municípios</option>
+          <option value="pessoasMilhoes">Pessoas</option>
+          <option value="pessoasPorMunicipio">Pessoas por município (derivado)</option>
+        </select>
+      </div>
+      <div>
+        <label for="filtro-aviso">Aviso</label>
+        <select id="filtro-aviso">
+          <option value="todos">Os dois avisos</option>
+          <option value="aviso-23">Só 23/12/2026</option>
+          <option value="aviso-27">Só 27/12/2026</option>
+        </select>
+      </div>
+      <div>
+        <label for="filtro-unidade">Leitura da variação</label>
+        <select id="filtro-unidade">
+          <option value="absoluta">Absoluta</option>
+          <option value="percentual">Percentual</option>
+          <option value="participacao">Participação que permanece</option>
+        </select>
+      </div>
+      <div>
+        <label for="busca">Buscar na tabela</label>
+        <input id="busca" type="search" placeholder="municípios, pessoas, derivado...">
+      </div>
+    </div>
+    <p class="estado" id="estado" role="status" aria-live="polite" aria-busy="true">Carregando o painel...</p>
+    <p id="filtro-erro" class="erro" role="alert" hidden></p>
+  </section>
+
+  <nav class="abas" aria-label="Visões do painel">
+    <button type="button" data-aba="geral" aria-pressed="true">Visão geral</button>
+    <button type="button" data-aba="evolucao" aria-pressed="false">Evolução</button>
+    <button type="button" data-aba="territorio" aria-pressed="false">Território e lacuna</button>
+    <button type="button" data-aba="distribuicao" aria-pressed="false">Distribuição e ranking</button>
+    <button type="button" data-aba="detalhe" aria-pressed="false">Detalhe e tabela</button>
+    <button type="button" data-aba="metodologia" aria-pressed="false">Metodologia e qualidade</button>
+  </nav>
+
+  <section data-visao="geral" aria-labelledby="titulo-geral">
+    <h2 id="titulo-geral">Visão geral: encolheu, não acabou</h2>
+    <div id="kpis" class="kpis"></div>
+    <div class="grade-2">
+      <article>
+        <h3>Comparativo por métrica</h3>
+        <div id="grafico-barras"></div>
+        <p class="nota">Barra escura é 23/12/2026, barra clara é 27/12/2026. Clique numa barra para abrir o detalhe da métrica.</p>
+      </article>
+      <article>
+        <h3>Leitura executiva</h3>
+        <ul id="leitura-executiva"></ul>
+      </article>
+    </div>
+  </section>
+
+  <section data-visao="evolucao" aria-labelledby="titulo-evolucao" hidden>
+    <h2 id="titulo-evolucao">Evolução entre os dois avisos</h2>
+    <p>Série temporal honesta: só existem dois pontos publicados. A linha liga os avisos para leitura, sem interpolar dia nenhum entre 23 e 27/12/2026.</p>
+    <div id="grafico-linha"></div>
+    <div id="cascata"></div>
+  </section>
+
+  <section data-visao="territorio" aria-labelledby="titulo-territorio" hidden>
+    <h2 id="titulo-territorio">Território e lacuna declarada</h2>
+    <p>Sete estados saíram do alerta vermelho. A nota não publica quais são, então o mapa entra como grade de lacuna: nenhuma unidade da federação é pintada com número presumido.</p>
+    <div id="mapa-grade" class="mapa-grade" role="img" aria-label="Grade das 27 unidades da federação em lacuna declarada, sem recorte por estado publicado"></div>
+    <div id="estados-sairam"></div>
+  </section>
+
+  <section data-visao="distribuicao" aria-labelledby="titulo-distribuicao" hidden>
+    <h2 id="titulo-distribuicao">Distribuição e ranking das variações</h2>
+    <div id="distribuicao"></div>
+    <h3>Ranking por módulo da variação percentual</h3>
+    <ol id="ranking"></ol>
+  </section>
+
+  <section data-visao="detalhe" aria-labelledby="titulo-detalhe" hidden>
+    <h2 id="titulo-detalhe">Detalhe e tabela</h2>
+    <article id="detalhe" aria-live="polite"></article>
+    <div class="acoes">
+      <button type="button" id="exportar-csv">Exportar CSV filtrado</button>
+      <button type="button" id="exportar-json" class="secundario">Exportar JSON filtrado</button>
+      <button type="button" id="exportar-resumo" class="secundario">Exportar resumo</button>
+    </div>
+    <div class="tabela-rolagem">
+      <table id="tabela-dados">
+        <thead><tr>
+          <th><button type="button" data-ordenar="data">Aviso</button></th>
+          <th><button type="button" data-ordenar="metrica">Métrica</button></th>
+          <th><button type="button" data-ordenar="valor">Valor</button></th>
+          <th>Natureza</th>
+          <th><button type="button" data-ordenar="variacaoPercentual">Variação do recorte</button></th>
+          <th>Fonte</th>
+        </tr></thead>
+        <tbody id="tabela-corpo"></tbody>
+      </table>
+    </div>
+    <p id="vazio-tabela" class="vazio" hidden>Nenhuma linha com esse filtro. Limpe a busca ou volte para todas as métricas.</p>
+  </section>
+
+  <section data-visao="metodologia" aria-labelledby="titulo-metodologia" hidden>
+    <h2 id="titulo-metodologia">Metodologia, qualidade e frescor</h2>
+    <div id="metodologia"></div>
+    <h3>Lacunas declaradas</h3>
+    <ul id="lacunas"></ul>
+    <h3>Qualidade e frescor</h3>
+    <div id="qualidade"></div>
+  </section>
+</main>
+<footer>
+  <p>Calor que Encolhe Vivo é projeto aberto (MIT) de Manoel Victor Duarte. Não substitui o aviso oficial do INMET nem a Defesa Civil: em onda de calor, hidrate, evite esforço no pico e procure sombra.</p>
+  <p><a href="https://github.com/ManoelVictorD/calor-que-encolhe-vivo">Código e dados no GitHub</a></p>
+</footer>
+<script type="module" src="src/app.mjs"></script>
+<script src="sw-register.js"></script>
+</body>
+</html>

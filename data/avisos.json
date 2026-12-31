@@ -1,0 +1,44 @@
+{
+  "fonte": {
+    "titulo": "Alerta vermelho de calor encolheu entre 23 e 27/12/2026",
+    "fonte": "Instituto Nacional de Meteorologia (INMET), avisos de onda de calor",
+    "dataPublicacao": "2026-12-27",
+    "verificadoEm": "2026-12-31",
+    "validoAte": "2027-01-31",
+    "url": "https://alertas2.inmet.gov.br/"
+  },
+  "frescor": {
+    "atualizadoEm": "2026-12-31",
+    "validoAte": "2027-01-31",
+    "regra": "Recorte dos avisos de 23 e 27/12/2026. Depois de 31/01/2027 o gate de frescor reprova até novo aviso ser incorporado com fonte e data."
+  },
+  "avisos": [
+    {
+      "id": "aviso-23",
+      "data": "2026-12-23",
+      "rotulo": "Aviso de 23/12/2026",
+      "municipios": 2257,
+      "pessoasMilhoes": 106.4,
+      "natureza": "publicado"
+    },
+    {
+      "id": "aviso-27",
+      "data": "2026-12-27",
+      "rotulo": "Aviso de 27/12/2026",
+      "municipios": 1940,
+      "pessoasMilhoes": 98.2,
+      "natureza": "publicado"
+    }
+  ],
+  "estadosQueSairam": {
+    "total": 7,
+    "nomes": null,
+    "nota": "Sete estados saíram do alerta vermelho entre os avisos. A nota não publica quais são: os nomes entram como não publicado, nunca como lista presumida."
+  },
+  "lacunas": [
+    "Lista de municípios por aviso: não publicada neste recorte.",
+    "Nomes dos sete estados que saíram: não publicados neste recorte.",
+    "Série diária entre 23 e 27/12/2026: não publicada; o painel mostra só os dois avisos, sem interpolar dia nenhum.",
+    "Temperatura por município ou estado: não publicada neste recorte."
+  ]
+}
