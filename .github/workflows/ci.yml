@@ -50,6 +50,7 @@ jobs:
           node --check src/pipeline.mjs
           node --check src/app.mjs
           node --check scripts/export-data.mjs
+          node --check scripts/contrato-dados.mjs
           node --check scripts/ingest.mjs
           node --check scripts/serve.mjs
           node --check scripts/console-check.mjs
@@ -67,6 +68,9 @@ jobs:
 
       - name: Testes (node:test)
         run: npm run test:coverage
+
+      - name: Contrato de dados publicado (forma, volume e dominio)
+        run: npm run contrato-dados
 
   audit:
     name: Auditoria de dependências
